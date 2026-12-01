@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, elegant, gothic: a birthday letter between two friends who have never met
+   IDEA a candlelit book of chapters, read through a cathedral window at night
+   PICTURE a moonlit sunflower field seen through a lancet window; scrolling carries you through it, then candle, two lights, a wreath, dawn
+   COLOUR near-black ground, bone ink, oxblood, antique gold kept to sunflowers and hairlines
+   TYPE Cormorant Garamond throughout, UnifrakturMaguntia only for the letter's initial
+   LAYOUT sticky full-screen stages driven by scroll; laptop: text beside picture; phone: picture above text */
+:root{--u:1vh;color-scheme:dark;--bg:#0a0809;--ink:#e8dfd0;--mute:#a99d8b;--blood:#7a1c2a;--gold:#c9a24a;--stone:#1a1418}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);height:100%;overflow:hidden}
+#sc{position:fixed;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none}
+body{color:var(--ink);font:400 19px/1.65 "Cormorant Garamond",Garamond,Georgia,serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{font-weight:300;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,66px);font-style:italic}
+p{margin:0}
+.label{font-style:italic;color:var(--gold);font-size:18px;margin-bottom:14px}
+.body{font-size:clamp(19px,1.7vw,22px);color:#d9cfbf;max-width:34ch;margin-top:20px}
+.coda{font-style:italic;color:var(--mute);margin-top:18px;font-size:20px}
+.rule{width:64px;height:1px;background:var(--gold);opacity:.6;margin:22px 0 0}
+
+.ch{position:relative}
+.st{position:sticky;top:0;height:calc(var(--u)*100);overflow:hidden}
+.lyr{position:absolute;inset:0;will-change:transform}
+.lyr svg,.arch svg{width:100%;height:100%;display:block}
+.rv{--k:clamp(0,calc((var(--p) - var(--s,0)) * 5),1);opacity:var(--k);transform:translateY(calc((1 - var(--k)) * 26px))}
+
+#hero{height:calc(var(--u)*280)}
+#hero .st{background:linear-gradient(#060508 0%,#140b14 35%,#3a1827 62%,#4e2030 78%,#1a0d12 100%)}
+.stars{transform:translateY(calc(var(--p) * -30px))}
+.moon{transform:translateY(calc(var(--p) * -110px))}
+.spires{transform:translateY(calc(var(--p) * 50px))}
+.midf{transform:translateY(calc(var(--p) * 130px))}
+.fore{transform:translateY(calc(var(--p) * 260px)) scale(calc(1 + var(--p) * .06));transform-origin:50% 100%}
+.arch{position:absolute;inset:0;transform:scale(calc(1 + var(--p) * var(--p) * 3.4));transform-origin:50% 40%;opacity:clamp(0,calc(1.5 - var(--p) * 1.9),1);will-change:transform}
+.htitle{position:absolute;left:16px;right:16px;bottom:clamp(22px,calc(var(--u)*6),60px);text-align:center;opacity:clamp(0,calc(1 - var(--p) * 4),1);transform:translateY(calc(var(--p) * -60px))}
+.htitle small{display:block;font-style:italic;color:var(--mute);font-size:clamp(17px,1.8vw,21px)}
+.htitle h1{font-size:clamp(60px,9vw,118px);font-style:italic;margin:4px 0 6px}
+.htitle span{display:block;font-size:15px;color:var(--gold);font-style:italic;opacity:.85}
+.hline{position:absolute;top:calc(var(--u)*24);left:max(7vw,18px);right:16px;--s:.6}
+.hline p{font-size:clamp(30px,4vw,52px);font-style:italic;font-weight:300;line-height:1.1;max-width:11ch;text-shadow:0 2px 24px #000}
+@media(max-width:760px){.hline{top:auto;bottom:0;left:0;right:0;text-align:center;padding:60px 20px calc(var(--u)*9);background:linear-gradient(#0a080900,#0a0809e8 45%)}.hline p{max-width:16ch;margin:0 auto;font-size:29px}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw;padding:0 max(7vw,18px)}
+.grid .txt{position:relative;z-index:2}
+.pic{position:relative;height:min(calc(var(--u)*78),620px)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+#one{height:calc(var(--u)*200)}
+.ghost{position:absolute;top:50%;left:0;white-space:nowrap;font-style:italic;font-weight:300;font-size:24vw;line-height:1;color:var(--ink);opacity:.05;transform:translate(calc(18vw - var(--p) * 70vw),-50%);pointer-events:none}
+.bud .pt{transform-box:fill-box;transform-origin:50% 100%;transform:scale(calc(.12 + var(--p) * .88))}
+.bud .spin{transform:rotate(calc(var(--p) * 50deg - 30deg))}
+
+#two{height:calc(var(--u)*230)}
+#two .st{background:radial-gradient(ellipse at 72% 60%,color-mix(in srgb,#3a1c12 calc(var(--p) * 100%),var(--bg)) 0%,var(--bg) 60%)}
+.glow{position:absolute;left:50%;top:44%;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:radial-gradient(circle,#f0b25a66 0%,#c9733a22 30%,transparent 62%);transform:scale(calc(.25 + var(--p) * 1.1));opacity:calc(.25 + var(--p) * .75)}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite alternate}
+.flame2{animation-duration:1.7s}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.04,.96) skewX(-2deg)}}
+
+#three{height:calc(var(--u)*230)}
+#three .st{display:grid;grid-template-rows:minmax(0,1fr) auto;padding-bottom:calc(var(--u)*12)}
+.sky3{position:relative}
+.lt{position:absolute;top:52%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fbf0d4;box-shadow:0 0 14px 4px #f0cf8acc,0 0 70px 24px #c9a24a33}
+.lt.a{left:calc(12% + var(--p) * 37%)}
+.lt.b{right:calc(12% + var(--p) * 37%)}
+.thread{position:absolute;top:52%;height:1px;left:calc(12% + var(--p) * 37%);right:calc(12% + var(--p) * 37%);background:linear-gradient(90deg,#c9a24a00,#c9a24a 20%,#c9a24a 80%,#c9a24a00);opacity:.55}
+.meet{position:absolute;top:52%;left:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,#f6dc9c55,#c9a24a1a 35%,transparent 65%);opacity:clamp(0,calc((var(--p) - .82) * 6),1);transform:scale(calc(.6 + var(--p) * .4))}
+.dust{position:absolute;inset:0}
+.txt3{text-align:center;padding:0 max(7vw,18px)}
+.txt3 .body{margin-inline:auto}
+.txt3 .rule{margin-inline:auto}
+
+#four{height:calc(var(--u)*250)}
+.wh{transform-box:fill-box;transform-origin:50% 50%;--k:clamp(0,calc(var(--p) * 27 - var(--i)),1);transform:scale(var(--k)) rotate(calc((1 - var(--k)) * -90deg));opacity:var(--k)}
+.wreath{transform:rotate(calc(var(--p) * 30deg))}
+
+.letter{position:relative;padding:clamp(90px,14vw,180px) max(6vw,18px);overflow:hidden}
+.petal{position:absolute;width:10px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:linear-gradient(#8a6a2a,#3a2a10);opacity:.5;transform:translateY(calc((var(--p) - .5) * var(--sp) * 1px)) rotate(calc(var(--p) * var(--rt) * 1deg))}
+.paper{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.paper h2{text-align:center;margin-bottom:46px}
+.paper p{font-size:clamp(21px,2vw,24px);line-height:1.6;margin:0 0 26px;color:#e2d8c8;opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s ease}
+.paper p.in{opacity:1;transform:none}
+.paper p.first::first-letter{font-family:UnifrakturMaguntia,serif;float:left;font-size:4.2em;line-height:.82;padding:6px 12px 0 0;color:var(--gold)}
+.sign{text-align:right;font-style:italic}
+.paper p.ps{font-size:clamp(18px,1.6vw,20px);font-style:italic;color:var(--mute);margin-top:44px}
+
+#end{height:calc(var(--u)*250)}
+#end .st{background:var(--bg)}
+.dawn{position:absolute;inset:0;background:linear-gradient(to top,#b4583f 0%,#6a2431 30%,#24111d 62%,var(--bg) 100%);opacity:var(--p)}
+.sun{position:absolute;left:50%;bottom:24%;width:200px;height:200px;margin-left:-100px;border-radius:50%;background:radial-gradient(circle,#f8d9a0 0%,#e39a62 45%,#c25a3c00 72%);transform:translateY(calc((1 - var(--p)) * 260px));opacity:calc(var(--p) * 1.3)}
+.sh{transform:rotate(calc((1 - var(--p)) * 80deg - 22deg))}
+.etxt{position:absolute;top:calc(var(--u)*16);left:16px;right:16px;text-align:center;--s:.55}
+.etxt h2{font-size:clamp(42px,6vw,76px)}
+.etxt p{margin-top:16px;font-style:italic;color:#e9cdb4;font-size:21px}
+
+@media(max-width:760px){
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:calc(var(--u)*38) auto;align-content:center;gap:calc(var(--u)*2)}
+ .pic{height:calc(var(--u)*38);order:-1}
+ .body{font-size:19px;margin-top:14px}
+ h2{font-size:clamp(36px,10vw,48px)}
+ .label{margin-bottom:8px;font-size:17px}
+ .rule{margin-top:14px}
+ .ghost{font-size:40vw}
+}
+.rm .ch{height:auto}
+.rm .st{position:relative;min-height:calc(var(--u)*100);height:auto;padding-block:calc(var(--u)*8)}
+.rm .paper p{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="pf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a120a"/><stop offset="1" stop-color="#7a5d24"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#ebe4d6" stop-opacity=".22"/><stop offset="1" stop-color="#ebe4d6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f8370"/><stop offset=".45" stop-color="#e4dac6"/><stop offset="1" stop-color="#6d6352"/></linearGradient>
+</defs></svg>
+<div id="sc">
+
+<section class="ch" id="hero" data-rest="0" style="--p:0">
+  <div class="st">
+    <div class="lyr stars"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g id="stars"></g></svg></div>
+    <div class="lyr moon"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><circle cx="600" cy="300" r="260" fill="url(#halo)"/><circle cx="600" cy="300" r="74" fill="#ebe4d6"/><circle cx="578" cy="282" r="13" fill="#d5ccba"/><circle cx="624" cy="318" r="9" fill="#d5ccba"/><circle cx="606" cy="272" r="6" fill="#d5ccba"/><circle cx="584" cy="330" r="7" fill="#ddd4c3"/></svg></div>
+    <div class="lyr spires"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g id="spires"></g></svg></div>
+    <div class="lyr midf"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g id="midf"></g></svg></div>
+    <div class="lyr fore"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><g id="fore"></g></svg></div>
+    <div class="arch"><svg viewBox="0 0 700 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path fill-rule="evenodd" fill="#0a0809" d="M-4000 -4000H4700V4900H-4000Z M190 640V330A300 300 0 0 1 350 64.7A300 300 0 0 1 510 330V640Z"/>
+      <path d="M190 640V330A300 300 0 0 1 350 64.7A300 300 0 0 1 510 330V640" fill="none" stroke="#1a1418" stroke-width="14"/>
+      <path d="M178 652V330A318 318 0 0 1 350 47.5A318 318 0 0 1 522 330V652Z" fill="none" stroke="#c9a24a" stroke-width="1.2" opacity=".6"/>
+      <g fill="none" stroke="#1a1418" stroke-width="7"><path d="M350 330V640"/><path d="M190 640V380A150 150 0 0 1 270 247.3A150 150 0 0 1 350 380"/><path d="M350 380A150 150 0 0 1 430 247.3A150 150 0 0 1 510 380V640"/><circle cx="350" cy="175" r="44"/><circle cx="350" cy="153" r="18"/><circle cx="331" cy="186" r="18"/><circle cx="369" cy="186" r="18"/></g>
+      <g fill="none" stroke="#c9a24a" stroke-width="1" opacity=".55"><path d="M350 330V640"/><path d="M190 640V380A150 150 0 0 1 270 247.3A150 150 0 0 1 350 380"/><path d="M350 380A150 150 0 0 1 430 247.3A150 150 0 0 1 510 380V640"/><circle cx="350" cy="175" r="44"/></g>
+      <rect x="160" y="640" width="380" height="18" fill="#1a1418"/><path d="M160 640H540" stroke="#c9a24a" stroke-width="1" opacity=".6"/>
+    </svg></div>
+    <div class="htitle">
+      <small>hey Naitra, this one's for you</small>
+      <h1>Twenty-One</h1>
+      <span>scroll slowly, okay?</span>
+    </div>
+    <div class="hline rv"><p>Who knew a random Discord server would give me a best friend like you?</p></div>
+  </div>
+</section>
+
+<section class="ch" id="one" data-rest=".8" style="--p:.8">
+  <div class="st grid">
+    <div class="ghost" aria-hidden="true">hello, stranger</div>
+    <div class="pic bud"><svg viewBox="-200 -200 400 400" aria-hidden="true"><path d="M0 60C-8 120 6 170 0 220" stroke="#c9a24a" stroke-width="1.4" fill="none" opacity=".7"/><g class="spin"><g id="bud"></g></g></svg></div>
+    <div class="txt">
+      <p class="label rv" style="--s:.05">how it started</p>
+      <h2 class="rv" style="--s:.1">A server full of strangers</h2>
+      <p class="body rv" style="--s:.2">One random message, one reply, and somehow we just never stopped talking. Honestly, I thought it'd last a week. It's been five years now, and you're stuck with me.</p>
+      <div class="rule rv" style="--s:.3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="two" data-rest=".8" style="--p:.8">
+  <div class="st grid">
+    <div class="txt">
+      <p class="label rv" style="--s:.05">the hard nights</p>
+      <h2 class="rv" style="--s:.1">Through the dark days</h2>
+      <p class="body rv" style="--s:.2">We've been there for each other on nights that felt like they'd never end. Just a screen between us, and somehow that was enough. You were always there. You still are.</p>
+      <p class="coda rv" style="--s:.32">And I'm not going anywhere either.</p>
+    </div>
+    <div class="pic"><div class="glow"></div><svg viewBox="0 0 300 500" aria-hidden="true">
+      <ellipse cx="150" cy="430" rx="96" ry="16" fill="#120d0c" stroke="#c9a24a" stroke-opacity=".45"/>
+      <path d="M70 430C80 400 220 400 230 430" fill="#16100e" stroke="#c9a24a" stroke-opacity=".5"/>
+      <path d="M112 412V230C112 220 188 220 188 230V412Z" fill="url(#wax)"/>
+      <path d="M112 232C112 222 188 222 188 232C188 244 176 246 172 262C168 280 160 276 160 252C160 240 148 240 140 250C134 258 132 300 124 300C116 300 118 262 112 250Z" fill="#efe6d4"/>
+      <path d="M150 226V206" stroke="#2a1e14" stroke-width="3" stroke-linecap="round"/>
+      <g class="flame"><path d="M150 210C128 186 138 150 150 118C162 150 172 186 150 210Z" fill="#e8963e"/></g>
+      <g class="flame flame2"><path d="M150 208C140 194 144 172 150 156C156 172 160 194 150 208Z" fill="#fff1cf"/></g>
+    </svg></div>
+  </div>
+</section>
+
+<section class="ch" id="three" data-rest=".85" style="--p:.85">
+  <div class="st">
+    <div class="sky3"><svg class="dust" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="dust"></g></svg><div class="thread"></div><div class="meet"></div><div class="lt a"></div><div class="lt b"></div></div>
+    <div class="txt3">
+      <p class="label rv" style="--s:.05">the distance</p>
+      <h2 class="rv" style="--s:.1">Never met. Always there.</h2>
+      <p class="body rv" style="--s:.2">Five years and we've never even been in the same room. And still you get me better than people I've known face to face for years. Distance never really mattered with you.</p>
+      <div class="rule rv" style="--s:.3"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch" id="four" data-rest="1" style="--p:1">
+  <div class="st grid">
+    <div class="pic"><svg viewBox="-320 -320 640 640" aria-label="A wreath of twenty-one sunflowers"><g class="wreath" id="wreath"></g><text y="22" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="300" font-size="92" fill="#e8dfd0">XXI</text><text y="66" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="24" fill="#c9a24a">twenty-one</text></svg></div>
+    <div class="txt">
+      <p class="label rv" style="--s:.05">your 21st</p>
+      <h2 class="rv" style="--s:.1">Twenty-one sunflowers</h2>
+      <p class="body rv" style="--s:.2">Your favourite flower, one for every year of you.</p>
+      <p class="body rv" style="--s:.32">I hope this year is soft on you. I hope the good days are loud, the food is extra spicy, and the people around you actually deserve you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ch letter" id="letter" data-rest=".5" style="--p:.5">
+  <div id="petals" aria-hidden="true"></div>
+  <div class="paper">
+    <h2>Okay, the sappy part</h2>
+    <p class="first">Happy 21st, Naitra! I've been trying to figure out how to say this without sounding cringe, and honestly I give up. I'm just really, really glad you exist. Out of every server and every stranger on the internet, I somehow ended up with you as my best friend.</p>
+    <p>You've seen me at my worst and you stayed. You trusted me with yours. I don't take that lightly, not even a little.</p>
+    <p>I know there are days you don't feel loved, when the sad thoughts just won't leave you alone. But listen to me: you're stronger than anything that's ever tried to break you. Be happy. Take care of yourself, your mind and your body. And no man is worth your tears. Not one. People will come and go, but you'll learn, and you'll grow.</p>
+    <p>Five years of late-night chats, random messages and so many long video calls that went way past bedtime. Honestly, I wouldn't trade a single one.</p>
+    <p>Until then, and always,</p>
+    <p class="sign">always here,<br>Kaif</p>
+    <p class="ps">P.S. I'm still waiting for you to learn something, anything, on the guitar I gave you last birthday. A whole year, Naitra. No pressure. (Some pressure.)</p>
+  </div>
+</section>
+
+<section class="ch" id="end" data-rest="1" style="--p:1">
+  <div class="st">
+    <div class="dawn"></div>
+    <div class="sun"></div>
+    <div class="lyr"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="row"></g><path d="M0 760C300 740 900 770 1200 748V800H0Z" fill="#070506"/></svg></div>
+    <div class="etxt rv">
+      <h2>Keep turning toward the light</h2>
+      <p>Happy birthday, Naitra.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=n=>n.toFixed(1);
+let S=5121;
+const rnd=()=>(S=S*16807%2147483647)/2147483647;
+const P=(L,W)=>`M0 0C${f(W)} ${f(-L*.3)} ${f(W*.8)} ${f(-L*.8)} 0 ${f(-L)}C${f(-W*.8)} ${f(-L*.8)} ${f(-W)} ${f(-L*.3)} 0 0Z`;
+
+const gh=(r,seeds,sw=1)=>{
+  let s='';
+  for(let i=0;i<22;i++)s+=`<g transform="rotate(${f(i*360/22)}) translate(0 ${f(-r*.5)})"><path class="pt" d="${P(r*1.05,r*.25)}" fill="url(#pf)" stroke="#c9a24a" stroke-opacity=".85" stroke-width="${sw}"/></g>`;
+  for(let i=0;i<16;i++)s+=`<g transform="rotate(${f(i*22.5+11)}) translate(0 ${f(-r*.46)})"><path class="pt" d="${P(r*.75,r*.22)}" fill="#120c08" stroke="#c9a24a" stroke-opacity=".55" stroke-width="${sw}"/></g>`;
+  s+=`<circle r="${f(r*.6)}" fill="#100a07" stroke="#c9a24a" stroke-width="${sw}"/>`;
+  for(let k=1;k<=seeds;k++){const a=k*2.39996,d=r*.54*Math.sqrt(k/seeds);s+=`<circle cx="${f(Math.cos(a)*d)}" cy="${f(Math.sin(a)*d)}" r="${f(Math.max(.7,r*.028))}" fill="#c9a24a" opacity=".75"/>`}
+  return s;
+};
+const sil=(r,rim)=>{
+  let s='';
+  for(let i=0;i<18;i++)s+=`<path transform="rotate(${f(i*20)}) translate(0 ${f(-r*.5)})" d="${P(r,r*.3)}" fill="#0b0709"${rim?` stroke="#c9a24a" stroke-opacity="${rim}" stroke-width="1"`:''}/>`;
+  return s+`<circle r="${f(r*.6)}" fill="#0b0709"${rim?` stroke="#c9a24a" stroke-opacity="${rim}"`:''}/>`;
+};
+
+$('stars').innerHTML=Array.from({length:170},()=>{const x=rnd()*1200,y=rnd()*560,r=rnd()<.9?.6+rnd()*.8:1.6;return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#efe7d8" opacity="${f(.25+rnd()*.6)}"/>`}).join('');
+
+let sp='';
+const tower=(x,w,top,peak)=>`M${x} 800V${top}L${x+w/2} ${top-peak}L${x+w} ${top}V800Z`;
+const town=[];
+for(let x=-20;x<1220;){const w=34+rnd()*60;if(x+w<450||x>750){const top=560+rnd()*80;town.push(tower(x,w,top,rnd()<.3?30+rnd()*50:8+rnd()*14))}x+=w-4}
+sp+=`<path d="${town.join('')}" fill="#120b11"/>`;
+sp+=`<path d="${tower(520,160,470,50)}${tower(470,56,400,90)}${tower(674,56,400,90)}${tower(585,30,420,110)}${tower(458,10,430,34)}${tower(732,10,430,34)}${tower(440,60,520,20)}${tower(700,60,520,20)}" fill="#150d14"/>`;
+sp+=`<circle cx="600" cy="505" r="17" fill="#2a0f16" stroke="#7a1c2a" stroke-width="3"/><circle cx="600" cy="505" r="6" fill="#c9a24a" opacity=".55"/>`;
+for(let i=0;i<26;i++){const x=rnd()<.5?rnd()*420+10:770+rnd()*420,y=610+rnd()*120;sp+=`<rect x="${f(x)}" y="${f(y)}" width="4" height="8" fill="#c9a24a" opacity="${f(.25+rnd()*.4)}"/>`}
+[[492,440],[700,440],[548,560],[640,560]].forEach(([x,y])=>sp+=`<path d="M${x} ${y+22}V${y+6}Q${x+4} ${y} ${x+8} ${y+6}V${y+22}Z" fill="#c9a24a" opacity=".35"/>`);
+$('spires').innerHTML=sp;
+
+let mf='<path d="M0 600C260 578 520 600 800 582S1100 590 1200 580V800H0Z" fill="#0b0709"/>';
+for(let x=-10;x<1230;x+=58+rnd()*30){const r=18+rnd()*12,y=500+rnd()*70;mf+=`<path d="M${f(x)} 800Q${f(x+6)} ${f((800+y)/2)} ${f(x+3)} ${f(y)}" stroke="#0b0709" stroke-width="5" fill="none"/><g transform="translate(${f(x+3)} ${f(y)}) rotate(${f((rnd()-.5)*30)}) scale(1 ${f(.75+rnd()*.25)})">${sil(r,.3)}</g>`}
+$('midf').innerHTML=mf;
+
+const big=(x,hx,hy,r,rot,lean)=>`<path d="M${x} 820C${x+lean*.3} 700 ${hx-lean*.2} ${hy+r*1.4} ${hx} ${hy}" fill="none" stroke="#0b0709" stroke-width="${f(r*.16)}"/><path d="M${x} 820C${x+lean*.3} 700 ${hx-lean*.2} ${hy+r*1.4} ${hx} ${hy}" fill="none" stroke="#c9a24a" stroke-width="1.2" opacity=".6"/><g transform="translate(${x+lean*.25} ${f(hy+(820-hy)*.55)}) rotate(${lean>0?-35:-145})"><path d="${'M0 0C'+f(r*.35)+' '+f(-r*.4)+' '+f(r*.9)+' '+f(-r*.4)+' '+f(r*1.3)+' 0C'+f(r*.9)+' '+f(r*.25)+' '+f(r*.35)+' '+f(r*.25)+' 0 0Z'}" fill="#0d0a0a" stroke="#c9a24a" stroke-opacity=".55"/></g><g transform="translate(${hx} ${hy}) rotate(${rot}) scale(1 .82)">${gh(r,60,1.2)}</g>`;
+$('fore').innerHTML=big(230,250,520,82,18,40)+big(990,950,470,96,-16,-60)+big(80,70,640,52,10,-20)+big(1160,1140,610,58,-8,-30)+big(540,555,505,50,12,20)+big(670,662,525,44,-10,-14);
+
+$('bud').innerHTML=gh(86,70,1.3);
+
+let du='';for(let i=0;i<90;i++)du+=`<circle cx="${f(rnd()*1200)}" cy="${f(rnd()*500)}" r="${f(.5+rnd()*1.1)}" fill="#efe7d8" opacity="${f(.15+rnd()*.45)}"/>`;
+$('dust').innerHTML=du;
+
+let wr='';
+for(let i=0;i<21;i++){const a=i/21*Math.PI*2-Math.PI/2,R=236;wr+=`<g transform="translate(${f(Math.cos(a)*R)} ${f(Math.sin(a)*R)}) rotate(${f(i*360/21)})"><g class="wh" style="--i:${i}">${gh(36,28,1)}</g></g>`}
+wr=`<circle r="236" fill="none" stroke="#c9a24a" stroke-opacity=".25" stroke-dasharray="2 6"/>`+wr;
+$('wreath').innerHTML=wr;
+
+const pet=$('petals');
+for(let i=0;i<34;i++){const d=document.createElement('i');d.className='petal';d.style.left=f(rnd()*100)+'%';d.style.top=f(rnd()*100)+'%';d.style.setProperty('--sp',f(150+rnd()*500));d.style.setProperty('--rt',f((rnd()-.5)*400));d.style.scale=f(.6+rnd()*.9);pet.appendChild(d)}
+
+let rw='';
+[[110,560,46,1],[260,500,56,1],[410,590,40,1],[790,590,42,-1],[940,500,58,-1],[1090,560,48,-1],[560,650,30,1],[650,655,28,-1]].forEach(([x,y,r,dir])=>{
+  rw+=`<path d="M${x} 800C${x-dir*10} 720 ${x+dir*8} ${y+60} ${x} ${y}" stroke="#070506" stroke-width="${f(r*.18)}" fill="none"/>`;
+  rw+=`<g transform="translate(${x} ${y}) scale(${dir} 1)"><g class="sh"><g transform="translate(${f(r*.45)} 0) scale(.66 1)">${sil(r,.18)}</g></g></g>`;
+});
+$('row').innerHTML=rw;
+
+const sc=$('sc');
+const setU=()=>document.documentElement.style.setProperty('--u',(sc.clientHeight/100).toFixed(3)+'px');
+setU();
+const secs=[...document.querySelectorAll('[data-rest]')];
+const rm=false;
+const paras=[...document.querySelectorAll('.paper p')];
+if(rm){
+  document.documentElement.classList.add('rm');
+  paras.forEach(p=>p.classList.add('in'));
+}else{
+  let ticking=false;
+  const tick=()=>{
+    ticking=false;
+    const vh=sc.clientHeight;
+    for(const s of secs){
+      const r=s.getBoundingClientRect();
+      const span=s.id==='letter'?r.height+vh:r.height-vh;
+      const off=s.id==='letter'?vh-r.top:-r.top;
+      s.style.setProperty('--p',Math.min(1,Math.max(0,off/span)).toFixed(4));
+    }
+  };
+  const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}};
+  sc.addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',()=>{setU();req()});
+  tick();
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:sc,rootMargin:'0px 0px -12% 0px'});
+    paras.forEach(p=>io.observe(p));
+  }else paras.forEach(p=>p.classList.add('in'));
+}
+}
+</script>
+</body>
+</html>
